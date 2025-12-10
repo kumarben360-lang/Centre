@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Centre for Alternative Dispute Resolution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: #fff;
+      margin: 0;
+    }
+
+    /* container for the register form */
+    .container-form {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 320px;
+      margin: 100px auto;
+      color: #fff;
+    }
+
+    /* make the form a column and add consistent gaps */
+    .container-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px; /* <- ensures consistent spacing between every field */
+    }
+
+    /* Target only form controls inside container-form to avoid conflicts */
+    .container-form input,
+    .container-form select,
+    .container-form button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    /* inputs/selects should be visible (light backgrounds) so text is readable */
+    .container-form input,
+    .container-form select {
+      background: #ffffff;
+      color: #000;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .container-form select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #000 50%),
+                        linear-gradient(135deg, #000 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 36px;
+    }
+
+    .container-form button {
+      background-color: #00C9FF;
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 6px;
+      border: none;
+    }
+
+    .container-form button:hover {
+      background-color: #92FE9D;
+    }
+
+    /* loader overlay */
+    #loader-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid #00C9FF;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      margin-top: 15px;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* small responsive tweak */
+    @media (max-width: 420px) {
+      .container-form { width: 90%; margin: 60px auto; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white shadow-md">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">CADR</div>
+        <h1 class="text-xl font-bold text-gray-800">Centre for Alternative Dispute Resolution</h1>
+      </div>
+      <nav class="hidden md:block">
+        <ul class="flex space-x-8">
+          <li><a href="index.html" class="text-gray-600 hover:text-blue-700 transition">Home</a></li>
+          <li><a href="about.html" class="text-gray-600 hover:text-blue-700 transition">About</a></li>
+          <li><a href="blog.html" class="text-gray-600 hover:text-blue-700 transition">Blog</a></li>
+          <li><a href="announcement.html" class="text-gray-600 hover:text-blue-700 transition">Announcements</a></li>
+          <li><a href="contact.html" class="text-gray-600 hover:text-blue-700 transition">Contact</a></li>
+          <li><a href="registration.html" class="text-white bg-blue-700 hover:bg-blue-800 px-6 py-3 rounded-lg font-medium transition">Registration/Login</a></li>
+        </ul>
+      </nav>
+      <button class="md:hidden text-gray-600">
+        <i data-feather="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Registration Form -->
+  <div class="container-form" data-aos="fade-up">
+    <h2 class="text-2xl font-bold mb-2">Register</h2>
+
+    <!-- Put controls inside a form so the CSS gap applies -->
+    <form id="registerForm" onsubmit="event.preventDefault(); register();">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <select id="role" required>
+        <option value="" disabled selected>Select Role</option>
+        <option value="Author">Author</option>
+        <option value="Reviewer">Reviewer</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p id="message" class="mt-2 text-sm"></p>
+    <p class="mt-2">Already have an account? <a href="login.html" class="text-blue-400 hover:underline">Login</a></p>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Registering...</div>
+  </div>
+
+  <!-- Footer (kept as before) -->
+  <footer class="bg-gray-800 text-white py-12 px-4 mt-16">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-sm mr-2">CADR</div>
+            <h3 class="text-lg font-bold">Centre for Alternative Dispute Resolution</h3>
+          </div>
+          <p class="text-gray-400">Advancing legal scholarship and practice in business and financial regulation.</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+            <li><a href="about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+            <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex items-center"><i data-feather="map-pin" class="w-4 h-4 mr-2"></i> 123 Legal Avenue, Law District</li>
+            <li class="flex items-center"><i data-feather="mail" class="w-4 h-4 mr-2"></i> info@CADR.org</li>
+            <li class="flex items-center"><i data-feather="phone" class="w-4 h-4 mr-2"></i> +1 (555) 123-4567</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+          <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates and events.</p>
+          <form class="flex">
+            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full text-gray-800">
+            <button type="submit" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-r-lg">
+              <i data-feather="send"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2023 Centre for Alternative Dispute Resolution. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+    feather.replace();
+
+    // Mobile menu toggle
+    const mobileMenuButton = document.querySelector('button.md\\:hidden');
+    const mobileMenu = document.querySelector('nav');
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('block');
+        mobileMenu.classList.add('absolute', 'top-16', 'left-0', 'right-0', 'bg-white', 'p-4', 'shadow-md');
+      });
+    }
+
+    function register() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const role = document.getElementById("role").value.trim();
+      const msg = document.getElementById("message");
+      const loader = document.getElementById("loader-overlay");
+
+      if (!name || !email || !password || !role) {
+        msg.textContent = "Please fill all fields.";
+        msg.style.color = "#FF7676";
+        return;
+      }
+
+      loader.style.display = "flex";
+      msg.textContent = "";
+
+      const url = "https://script.google.com/macros/s/AKfycby5O29VN002N3featlrWy7-UXrI-eZINuZWvmBwe6C_yM0p2kVnGmi69rdzGaDHp7dm/exec";
+
+      const data = {
+        method: "POST",
+        body: new URLSearchParams({
+          action: "register",
+          name,
+          email,
+          password,
+          role
+        })
+      };
+
+      fetch(url, data)
+        .then(res => res.text())
+        .then(result => {
+          loader.style.display = "none";
+          if (result === "SUCCESS") {
+            msg.textContent = "Registration successful! Redirecting...";
+            msg.style.color = "#00FF9D";
+            setTimeout(() => window.location.href = "login.html", 1500);
+          } else if (result === "EXISTS") {
+            msg.textContent = "Email already registered.";
+            msg.style.color = "#FF7676";
+          } else {
+            msg.textContent = "Registration failed. Try again.";
+            msg.style.color = "#FF7676";
+          }
+        })
+        .catch(() => {
+          loader.style.display = "none";
+          msg.textContent = "Error connecting to server.";
+          msg.style.color = "#FF7676";
+        });
+    }
+  </script>
+</body>
+</html>

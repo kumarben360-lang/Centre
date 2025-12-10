@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Revision | Centre for Alternative Dispute Resolution</title>
+    
+    <!-- All CSS and JS from your other pages -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom styles from your other pages -->
+    <style>
+        .submission-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://www.shutterstock.com/image-vector/background-social-media-proportions-web-260nw-1029389026.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .form-input:focus {
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            10%, 90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+        /* Simple style for file input button */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .file-input-button {
+            border: 1px solid #D1D5DB;
+            color: #374151;
+            background-color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .file-input-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">CADR</div>
+                <h1 class="text-xl font-bold text-gray-800">Centre for Alternative Dispute Resolution</h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <!-- Note: You should change these absolute C:\ paths to relative paths like "./index.html" -->
+                    <li><a href="submission.html" class="text-gray-600 hover:text-blue-700 transition">Submission Form</a></li>
+                    <li><a href="dashboard.html" class="text-gray-600 hover:text-blue-700 transition">Status</a></li>
+                    <li><a href="revision.html" class="text-blue-700 font-medium">Revision</a></li>
+                    <li><a href="guideline.html" class="text-gray-600 hover:text-blue-700 transition">Submission Guidelines</a></li>
+                    <li><a href="announcement2.html" class="text-gray-600 hover:text-blue-700 transition">Announcements</a></li>
+                    <li><a href="contact2.html" class="text-gray-600 hover:text-blue-700 transition">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="md:hidden text-gray-600">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Revision Form Content -->
+    <section class="py-16 px-4 bg-gray-50" style="min-height: 70vh;">
+        <div class="container mx-auto max-w-4xl">
+            <div class="relative bg-white rounded-lg shadow-md p-8 md:p-10" data-aos="fade-up">
+                
+                <!-- Loading Overlay -->
+                <div id="loadingOverlay" class="hidden absolute inset-0 bg-white bg-opacity-80 flex items-center justify-center z-40" >
+                    <div class="flex flex-col items-center space-y-3">
+                        <svg class="animate-spin h-8 w-8 text-blue-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <p class="text-blue-700 font-medium">Submitting your revision...</p>
+                    </div>
+                </div>
+                <!-- Toast Notification -->
+                <div id="toast" class="hidden fixed top-6 right-6 px-6 py-3 rounded-lg shadow-lg text-white font-medium z-50"></div>
+                
+                <h2 class="text-3xl font-bold text-center mb-8" data-aos="fade-up">Submit Your Revision</h2>
+                
+                <form class="space-y-6" id="revision-form">
+                    <!-- Paper Title -->
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <label for="paperTitle" class="block text-gray-700 font-medium mb-2">Paper Title *</label>
+                        <input type="text" id="paperTitle" name="PaperTitle" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700" placeholder="Enter the exact title of your original submission" required>
+                        <p class="text-sm text-gray-500 mt-1">This must match your original paper title exactly to be processed.</p>
+                    </div>
+                    
+                    <!-- File Upload -->
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <label class="block text-gray-700 font-medium mb-2">Upload Revised Paper *</label>
+                        <div class="file-input-wrapper">
+                            <button type="button" class="file-input-button">
+                                <i data-feather="upload" class="w-4 h-4 inline mr-2"></i>
+                                Choose File
+                            </button>
+                            <input type="file" id="fileInput" name="theFile" accept="*/*" required>
+                        </div>
+                        <span id="fileNameDisplay" class="ml-3 text-gray-600">No file selected</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4" data-aos="fade-up" data-aos-delay="300">
+                        <button type="submit" id="submit-button" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-medium py-3 px-4 rounded-lg transition flex items-center justify-center">
+                            <i data-feather="send" class="w-5 h-5 mr-2"></i> Submit Revision
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-sm mr-2">CADR</div>
+                        <h3 class="text-lg font-bold">Centre for Alternative Dispute Resolution</h3>
+                    </div>
+                    <p class="text-gray-400">Advancing legal scholarship and practice in business and financial regulation.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                    <li><a href="submission.html" class="text-gray-600 hover:text-blue-700 transition">Submission Form</a></li>
+                    <li><a href="dashboard.html" class="text-gray-600 hover:text-blue-700 transition">Status</a></li>
+                    <li><a href="revision.html" class="text-blue-700 font-medium">Revision</a></li>
+                    <li><a href="guideline.html" class="text-gray-600 hover:text-blue-700 transition">Submission Guidelines</a></li>
+                    <li><a href="announcement2.html" class="text-gray-600 hover:text-blue-700 transition">Announcements</a></li>
+                    <li><a href="contact2.html" class="text-gray-600 hover:text-blue-700 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i data-feather="map-pin" class="w-4 h-4 mr-2"></i> 123 Legal Avenue, Law District</li>
+                        <li class="flex items-center"><i data-feather="mail" class="w-4 h-4 mr-2"></i> info@CADR.org</li>
+                        <li class="flex items-center"><i data-feather="phone" class="w-4 h-4 mr-2"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates and events.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full text-gray-800">
+                        <button type="submit" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-r-lg">
+                            <i data-feather="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Centre for Alternative Dispute Resolution. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // --- Standard setup from your other pages ---
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('button.md\\:hidden');
+        const mobileMenu = document.querySelector('nav');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('block');
+            mobileMenu.classList.add('absolute', 'top-16', 'left-0', 'right-0', 'bg-white', 'p-4', 'shadow-md');
+        });
+
+        // --- Form Handling Logic ---
+
+        // 🔹 PASTE YOUR *NEW* UNIFIED SCRIPT URL HERE
+        const scriptURL = "https://script.google.com/macros/s/AKfycbzcLbBgk4Ay2GXHiFzMx8ILvcA9IeYcMNH1IbYkzTRTPJYUR8IVh9Ax8d6Jh9PZqdKt/exec";
+
+        const form = document.getElementById("revision-form");
+        const fileInput = document.getElementById("fileInput");
+        const fileNameDisplay = document.getElementById("fileNameDisplay");
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        const toast = document.getElementById("toast");
+
+        // Update displayed filename on file selection
+        fileInput.addEventListener("change", function () {
+            fileNameDisplay.textContent =
+                this.files && this.files.length > 0
+                    ? this.files[0].name
+                    : "No file selected";
+        });
+
+        // Function to show toast notification
+        function showToast(message, type = "success") {
+            toast.textContent = message;
+            toast.className = `fixed top-6 right-6 px-6 py-3 rounded-lg shadow-lg text-white font-medium z-50 animate-[fadeInOut_3s_ease] ${
+                type === "success" ? "bg-green-600" : "bg-red-600"
+            }`;
+            toast.classList.remove("hidden");
+
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3000);
+        }
+
+        // Function to convert file to base64
+        async function uploadFile(file) {
+            return new Promise((resolve, reject) => {
+                const fr = new FileReader();
+                fr.onload = (e) => {
+                    const data = e.target.result.split(",");
+                    const obj = {
+                        fileName: file.name,
+                        mimeType: data[0].match(/:(\w.+);/)[1],
+                        data: data[1],
+                    };
+                    resolve(obj);
+                };
+                fr.onerror = reject;
+                fr.readAsDataURL(file);
+            });
+        }
+
+        // Handle form submission
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            loadingOverlay.classList.remove("hidden");
+
+            try {
+                const formDataObj = {};
+                
+                // This 'action' tells your Google Script which function to run
+                formDataObj.action = "submitRevision"; 
+                
+                formDataObj.paperTitle = document.getElementById('paperTitle').value;
+
+                if (fileInput.files.length > 0) {
+                    const fileObj = await uploadFile(fileInput.files[0]);
+                    formDataObj.fileData = fileObj;
+                } else {
+                    throw new Error("No file selected for upload.");
+                }
+
+                const response = await fetch(scriptURL, {
+                    redirect: "follow",
+                    method: "POST",
+                    body: JSON.stringify(formDataObj),
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8",
+                    },
+                });
+
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    showToast("✅ Revision submitted successfully!", "success");
+                    form.reset();
+                    fileNameDisplay.textContent = "No file selected";
+                } else {
+                    throw new Error(data.message || "Submission failed");
+                }
+            } catch (error) {
+                console.error(error);
+                showToast("❌ " + error.message, "error");
+            } finally {
+                loadingOverlay.classList.add("hidden"); // Hide loading
+            }
+        }); 
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Centre for Business and Financial Laws</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .mission-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('http://static.photos/office/1200x630/4');
+            background-size: cover;
+            background-position: center;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">CBFL</div>
+                <h1 class="text-xl font-bold text-gray-800">Centre for Business & Financial Laws</h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <li><a href="index.html" class="text-gray-600 hover:text-blue-700 transition">Home</a></li>
+                    <li><a href="about.html" class="text-blue-700 font-medium">About</a></li>
+                    <li><a href="blog.html" class="text-gray-600 hover:text-blue-700 transition">Blog</a></li>
+                    <li><a href="announcement.html" class="text-gray-600 hover:text-blue-700 transition">Announcements</a></li>
+                    <li><a href="contact.html" class="text-gray-600 hover:text-blue-700 transition">Contact</a></li>
+                    <li><a href="registration.html" class="text-white bg-blue-700 hover:bg-blue-800 px-6 py-3 rounded-lg font-medium transition">Registration/Login</a></li>
+                </ul>
+            </nav>
+            <button class="md:hidden text-gray-600">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mission Section -->
+    <section class="mission-bg text-white py-20 px-4">
+        <div class="container mx-auto max-w-4xl" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Our Mission</h2>
+            <p class="text-lg md:text-xl leading-relaxed">
+                The Centre for Business and Financial Laws is dedicated to advancing legal scholarship and practice in the fields of business regulation and financial law. 
+                We aim to foster interdisciplinary research, provide high-quality education, and engage with policymakers to develop effective legal frameworks that promote 
+                economic growth while ensuring financial stability and consumer protection.
+            </p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-bold mb-6">About the Centre</h2>
+                    <p class="text-gray-600 mb-4">
+                        Established in 2010, the Centre for Business and Financial Laws has grown to become a leading institution in legal research and education. 
+                        Our work focuses on the intersection of law, business, and finance, addressing contemporary challenges in these dynamic fields.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        We bring together academics, practitioners, and policymakers to analyze emerging legal issues and develop practical solutions. 
+                        Our research informs legislation, shapes judicial decisions, and guides business practices.
+                    </p>
+                    <p class="text-gray-600">
+                        Through our publications, conferences, and training programs, we contribute to the development of sound legal frameworks that support 
+                        sustainable economic development while protecting stakeholders' interests.
+                    </p>
+                </div>
+                <div class="flex items-center" data-aos="fade-left">
+                    <img src="http://static.photos/legal/640x360/5" alt="Legal Research" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Our Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md team-card transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://static.photos/people/640x360/1" alt="Director" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">Prof. Sarah Johnson</h3>
+                        <p class="text-blue-700 font-medium mb-3">Director</p>
+                        <p class="text-gray-600 mb-4">Expert in corporate governance and financial regulation with 20 years of academic and consulting experience.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-700 hover:text-blue-800"><i data-feather="linkedin"></i></a>
+                            <a href="#" class="text-blue-700 hover:text-blue-800"><i data-feather="mail"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md team-card transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://static.photos/people/640x360/2" alt="Senior Researcher" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">Dr. Michael Chen</h3>
+                        <p class="text-blue-700 font-medium mb-3">Senior Researcher</p>
+                        <p class="text-gray-600 mb-4">Specializes in banking law and financial technology regulation, with extensive industry experience.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-700 hover:text-blue-800"><i data-feather="linkedin"></i></a>
+                            <a href="#" class="text-blue-700 hover:text-blue-800"><i data-feather="mail"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md team-card transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <img src="http://static.photos/people/640x360/3" alt="Research Fellow" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">Dr. Amina Patel</h3>
+                        <p class="text-blue-700 font-medium mb-3">Research Fellow</p>
+                        <p class="text-gray-600 mb-4">Focuses on international tax law and corporate restructuring, with publications in leading journals.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-700 hover:text-blue-800"><i data-feather="linkedin"></i></a>
+                            <a href="#" class="text-blue-700 hover:text-blue-800"><i data-feather="mail"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#" class="inline-block border-2 border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white px-6 py-3 rounded-lg font-medium transition">View Full Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Section -->
+    <section class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-4xl" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-center mb-12">Centre Policy</h2>
+            <div class="bg-gray-50 rounded-lg p-8 shadow-sm">
+                <h3 class="text-xl font-bold mb-4">Research Integrity Policy</h3>
+                <p class="text-gray-600 mb-4">
+                    The Centre is committed to maintaining the highest standards of research integrity. All our work is conducted with academic rigor, 
+                    intellectual honesty, and transparency. We adhere to ethical guidelines in data collection, analysis, and publication.
+                </p>
+                <h3 class="text-xl font-bold mb-4">Publication Policy</h3>
+                <p class="text-gray-600 mb-4">
+                    Our publications undergo rigorous peer review to ensure quality and accuracy. We maintain editorial independence and disclose 
+                    any potential conflicts of interest. Authors retain copyright while granting the Centre publication rights.
+                </p>
+                <h3 class="text-xl font-bold mb-4">Collaboration Policy</h3>
+                <p class="text-gray-600">
+                    We welcome collaborations with academic institutions, government agencies, and industry partners. All collaborations are 
+                    governed by formal agreements that protect intellectual property rights and ensure mutual benefit.
+                </p>
+                <div class="mt-8 text-center">
+                    <a href="#" class="inline-block bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-medium transition">Download Full Policy Document</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-sm mr-2">CBFL</div>
+                        <h3 class="text-lg font-bold">Centre for Business & Financial Laws</h3>
+                    </div>
+                    <p class="text-gray-400">Advancing legal scholarship and practice in business and financial regulation.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i data-feather="map-pin" class="w-4 h-4 mr-2"></i> 123 Legal Avenue, Law District</li>
+                        <li class="flex items-center"><i data-feather="mail" class="w-4 h-4 mr-2"></i> info@cbfl.org</li>
+                        <li class="flex items-center"><i data-feather="phone" class="w-4 h-4 mr-2"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates and events.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full text-gray-800">
+                        <button type="submit" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-r-lg">
+                            <i data-feather="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Centre for Business and Financial Laws. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('button.md\\:hidden');
+        const mobileMenu = document.querySelector('nav');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('block');
+            mobileMenu.classList.add('absolute', 'top-16', 'left-0', 'right-0', 'bg-white', 'p-4', 'shadow-md');
+        });
+    </script>
+</body>
+</html>

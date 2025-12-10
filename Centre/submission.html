@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Submission | Centre for Alternative Dispute Resolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .submission-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://www.shutterstock.com/image-vector/background-social-media-proportions-web-260nw-1029389026.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .form-input:focus {
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            10%, 90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">CADR</div>
+                <h1 class="text-xl font-bold text-gray-800">Centre for Alternative Dispute Resolution</h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <li><a href="submission.html" class="text-blue-700 font-medium">Submission Form</a></li>
+                    <li><a href="dashboard.html" class="text-gray-600 hover:text-blue-700 transition">Status</a></li>
+                    <li><a href="revision.html" class="text-gray-600 hover:text-blue-700 transition">Revision</a></li>
+                    <li><a href="guideline.html" class="text-gray-600 hover:text-blue-700 transition">Submission Guidelines</a></li>
+                    <li><a href="announcement2.html" class="text-gray-600 hover:text-blue-700 transition">Announcements</a></li>
+                    <li><a href="contact2.html" class="text-gray-600 hover:text-blue-700 transition">Contact</a></li>
+                 </ul>
+            </nav>
+            <button class="md:hidden text-gray-600">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="submission-bg text-white py-20 px-4">
+        <div class="container mx-auto text-center" data-aos="fade-up">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Call for Papers</h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto">Contribute to our growing body of knowledge in business and financial laws.</p>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="container mx-auto max-w-4xl">
+           <div class="relative bg-white rounded-lg shadow-md p-8 md:p-10">
+                <h2 class="text-3xl font-bold text-center mb-8" data-aos="fade-up">Paper Submission Form</h2>
+                
+                <div id="loadingOverlay" class="hidden absolute inset-0 bg-white bg-opacity-80 flex items-center justify-center z-40" >
+                    <div class="flex flex-col items-center space-y-3">
+                        <svg class="animate-spin h-8 w-8 text-blue-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <p class="text-blue-700 font-medium">Submitting your paper...</p>
+                    </div>
+                </div>
+                <div id="toast" class="hidden fixed top-6 right-6 px-6 py-3 rounded-lg shadow-lg text-white font-medium z-50"></div>
+                
+                <form class="space-y-6" id="form">
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-xl font-bold mb-4 border-b pb-2">Author Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="field">
+                                <div class="control">
+                                    <label for="Author's Name" class="block text-gray-700 font-medium mb-2">Author's Name *</label>
+                                    <input type="text" id="AuthorName" placeholder="Name" name="Author's Name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="control">
+                                    <label for="Co-Author's Name" class="block text-gray-700 font-medium mb-2">Co-Author's Name</label>
+                                    <input type="text" id="CoName" placeholder="Co-Author" name="Co-Author's Name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                                <input type="email" id="email" placeholder="email" name="Email" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                            </div>
+                            <div>
+                                <label for="affiliation" class="block text-gray-700 font-medium mb-2">Affiliation *</label>
+                                <input type="text" id="affiliation" name="Affiliation" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="text-xl font-bold mb-4 border-b pb-2">Paper Details</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <label for="paperTitle" class="block text-gray-700 font-medium mb-2">Paper Title *</label>
+                                <input type="text" id="paperTitle" name="PaperTitle" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                            </div>
+                            <div>
+                                <label for="category" class="block text-gray-700 font-medium mb-2">Category *</label>
+                                <select id="category" name="Category" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                                    <option value="">Select a category</option>
+                                    <option value="corporate">Corporate Laws</option>
+                                    <option value="banking">Banking Laws</option>
+                                    <option value="taxation">Taxation Laws</option>
+                                    <option value="securities">Securities Laws</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="abstract" class="block text-gray-700 font-medium mb-2">Abstract *</label>
+                                <textarea id="abstract" name="Abstract" rows="4" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700"></textarea>
+                                <p class="text-sm text-gray-500 mt-1">Maximum 250 words</p>
+                            </div>
+                            <div>
+                                <label for="keywords" class="block text-gray-700 font-medium mb-2">Keywords</label>
+                                <input type="text" id="keywords" name="Keywords" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-700">
+                                <p class="text-sm text-gray-500 mt-1">Separate keywords with commas</p>
+                            </div>
+                            <div class="field">
+                                <label class="label">Upload Document</label>
+                                <div class="control">
+                                    <div class="file has-name is-fullwidth">
+                                        <label class="file-label">
+                                            <input class="file-input" type="file" name="theFile" id="fileInput" accept="*/*" />
+                                            <span class="file-cta">
+                                                <span class="file-icon"><i class="fas fa-upload"></i></span>
+                                                <span class="file-label"> Choose a file… </span>
+                                            </span>
+                                            <span class="file-name" id="fileNameDisplay"> No file selected </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="filename" id="actualFilename" />
+
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="text-xl font-bold mb-4 border-b pb-2">Additional Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="originalWork" name="OriginalWork" type="checkbox" class="focus:ring-blue-500 h-4 w-4 text-blue-700 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="originalWork" class="font-medium text-gray-700">I confirm this is my original work and has not been published elsewhere *</label>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="copyright" name="Copyright" type="checkbox" class="focus:ring-blue-500 h-4 w-4 text-blue-700 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="copyright" class="font-medium text-gray-700">I agree to transfer copyright to the Centre upon publication *</label>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="newsletter" name="NewsLetter" type="checkbox" class="focus:ring-blue-500 h-4 w-4 text-blue-700 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="newsletter" class="font-medium text-gray-700">I would like to subscribe to the Centre's newsletter</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4" data-aos="fade-up" data-aos-delay="400">
+                        <button type="submit" id="submit-button" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-medium py-3 px-4 rounded-lg transition flex items-center justify-center">
+                            <i data-feather="send" class="w-5 h-5 mr-2"></i> Submit Paper
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-12 px-4">
+         <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-sm mr-2">CADR</div>
+                         <h3 class="text-lg font-bold">Centre for Alternative Dispute Resolution</h3>
+                    </div>
+                    <p class="text-gray-400">Advancing legal scholarship and practice in business and financial regulation.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="submission.html" class="text-blue-700 font-medium">Submission</a></li>
+                        <li><a href="dashboard.html" class="text-gray-400 hover:text-white transition">Status</a></li>
+                        <li><a href="revision.html" class="text-gray-400 hover:text-white transition">Revision</a></li>
+                        <li><a href="guideline.html" class="text-gray-400 hover:text-white transition">Submission Guidelines</a></li>
+                        <li><a href="announcement2.html" class="text-gray-400 hover:text-white transition">Announcements</a></li>
+                        <li><a href="contact2.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i data-feather="map-pin" class="w-4 h-4 mr-2"></i> 123 Legal Avenue, Law District</li>
+                        <li class="flex items-center"><i data-feather="mail" class="w-4 h-4 mr-2"></i> info@CADR.org</li>
+                        <li class="flex items-center"><i data-feather="phone" class="w-4 h-4 mr-2"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates and events.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full text-gray-800">
+                        <button type="submit" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-r-lg">
+                            <i data-feather="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Centre for Alternative Dispute Resolution. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+        feather.replace();
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('button.md\\:hidden');
+        const mobileMenu = document.querySelector('nav');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('block');
+            mobileMenu.classList.add('absolute', 'top-16', 'left-0', 'right-0', 'bg-white', 'p-4', 'shadow-md');
+        });
+
+        // File upload display
+        const form = document.getElementById("form");
+        const submitButton = document.getElementById("submit-button");
+        const fileInput = document.getElementById("fileInput");
+        const fileNameDisplay = document.getElementById("fileNameDisplay");
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        const toast = document.getElementById("toast");
+      
+        fileInput.addEventListener("change", function () {
+            fileNameDisplay.textContent = this.files && this.files.length > 0 ? this.files[0].name : "No file selected";
+        });
+      
+        async function uploadFile(file) {
+            return new Promise((resolve, reject) => {
+                const fr = new FileReader();
+                fr.onload = (e) => {
+                    const data = e.target.result.split(",");
+                    const obj = {
+                        fileName: file.name,
+                        mimeType: data[0].match(/:(\w.+);/)[1],
+                        data: data[1],
+                    };
+                    resolve(obj);
+                };
+                fr.onerror = reject;
+                fr.readAsDataURL(file);
+            });
+        }
+
+        function showToast(message, type = "success") {
+            toast.textContent = message;
+            toast.className = `fixed top-6 right-6 px-6 py-3 rounded-lg shadow-lg text-white font-medium z-50 animate-[fadeInOut_3s_ease] ${
+                type === "success" ? "bg-green-600" : "bg-red-600"
+            }`;
+            toast.classList.remove("hidden");
+            setTimeout(() => { toast.classList.add("hidden"); }, 3000);
+        }
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            loadingOverlay.classList.remove("hidden");
+
+            try {
+                const formData = new FormData(form);
+                const formDataObj = {};
+                for (let [key, value] of formData.entries()) formDataObj[key] = value;
+
+                formDataObj.action = "submitPaper";
+
+                if (fileInput.files.length > 0) {
+                    const fileObj = await uploadFile(fileInput.files[0]);
+                    formDataObj.fileData = fileObj;
+                }
+        
+                const scriptURL = "https://script.google.com/macros/s/AKfycbzcLbBgk4Ay2GXHiFzMx8ILvcA9IeYcMNH1IbYkzTRTPJYUR8IVh9Ax8d6Jh9PZqdKt/exec"; 
+
+                const response = await fetch(scriptURL, {
+                    redirect: "follow",
+                    method: "POST",
+                    body: JSON.stringify(formDataObj),
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                });
+
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    showToast("✅ Paper submitted successfully!", "success");
+                    form.reset();
+                    fileNameDisplay.textContent = "No file selected";
+                } else {
+                    throw new Error(data.message || "Submission failed");
+                }
+            } catch (error) {
+                console.error(error);
+                showToast("❌ " + error.message, "error");
+            } finally {
+                loadingOverlay.classList.add("hidden");
+            }
+        });  
+    </script>
+</body>
+</html>
